@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nasigoreng71.pos.controller.BahanController"
+      prefWidth="1280" prefHeight="800"
+      stylesheets="@pos.css">
+
+    <!-- ===== SIDEBAR ===== -->
+    <VBox styleClass="sidebar" prefWidth="220" spacing="0">
+        <padding><Insets top="24" right="16" bottom="24" left="16"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="🍛" style="-fx-font-size:24px;"/>
+            <Label text="Nasi Goreng 71" styleClass="sidebar-logo-text"/>
+        </HBox>
+
+        <Region prefHeight="32"/>
+
+        <Button text="🧾  Kasir"               styleClass="sidebar-nav-item"        onAction="#onKasir"/>
+        <Region prefHeight="8"/>
+        <Button text="📦  Bahan Baku"           styleClass="sidebar-nav-item-active" onAction="#onBahan"/>
+        <Region prefHeight="8"/>
+        <Button text="🕐  Riwayat Transaksi"    styleClass="sidebar-nav-item"        onAction="#onRiwayat"/>
+        <Region prefHeight="8"/>
+        <Button text="📊  Laporan"              styleClass="sidebar-nav-item"        onAction="#onLaporan"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <HBox styleClass="sidebar-user-box" spacing="10" alignment="CENTER_LEFT">
+            <Label text="👤" style="-fx-font-size:20px;"/>
+            <Label text="Kasir Pagi" styleClass="sidebar-user-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="content-area" spacing="0">
+
+        <!-- Top Bar -->
+        <HBox styleClass="topbar" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                <Label text="Manajemen Bahan Baku" styleClass="topbar-title"/>
+                <Label text="Pantau stok dapur agar tidak kehabisan." styleClass="topbar-subtitle"/>
+            </VBox>
+            <Button text="＋  Tambah Bahan" styleClass="btn-primary" onAction="#onTambahBahan"/>
+        </HBox>
+
+        <!-- Warning Bar (tampil jika ada stok menipis) -->
+        <HBox fx:id="warningBar" spacing="10" alignment="CENTER_LEFT"
+              styleClass="warning-bar" managed="false" visible="false">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <Label text="⚠️" style="-fx-font-size:16px;"/>
+            <Label fx:id="lblWarning" styleClass="warning-text"/>
+        </HBox>
+
+        <!-- Table -->
+        <VBox VBox.vgrow="ALWAYS">
+            <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+
+            <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="0">
+
+                <!-- Table Header -->
+                <HBox styleClass="table-header-row">
+                    <Label text="Nama Bahan"  styleClass="table-header-cell" prefWidth="180"/>
+                    <Label text="Kategori"    styleClass="table-header-cell" prefWidth="110"/>
+                    <Label text="Sisa Stok"   styleClass="table-header-cell" prefWidth="90"/>
+                    <Label text="Satuan"      styleClass="table-header-cell" prefWidth="90"/>
+                    <Label text="Status"      styleClass="table-header-cell" prefWidth="120"/>
+                    <Label text="Aksi"        styleClass="table-header-cell" HBox.hgrow="ALWAYS"
+                           style="-fx-alignment:CENTER_RIGHT;"/>
+                </HBox>
+
+                <TableView fx:id="tabelBahan" VBox.vgrow="ALWAYS" styleClass="data-table"
+                           columnResizePolicy="CONSTRAINED_RESIZE_POLICY"
+                           style="-fx-background-color:transparent; -fx-border-color:transparent;">
+                    <columns>
+                        <TableColumn fx:id="colNama"     text="Nama Bahan"  minWidth="160"/>
+                        <TableColumn fx:id="colKategori" text="Kategori"    minWidth="100"/>
+                        <TableColumn fx:id="colStok"     text="Sisa Stok"   minWidth="90"/>
+                        <TableColumn fx:id="colSatuan"   text="Satuan"      minWidth="90"/>
+                        <TableColumn fx:id="colStatus"   text="Status"      minWidth="110"/>
+                        <TableColumn fx:id="colAksi"     text="Aksi"        minWidth="130"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Belum ada data bahan baku." styleClass="label-muted"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+
+    </VBox>
+
+</HBox>

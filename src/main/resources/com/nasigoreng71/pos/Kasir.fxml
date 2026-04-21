@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nasigoreng71.pos.controller.KasirController"
+      prefWidth="1280" prefHeight="800"
+      stylesheets="@pos.css">
+
+    <!-- ===== SIDEBAR ===== -->
+    <VBox styleClass="sidebar" prefWidth="220" spacing="0">
+        <padding><Insets top="24" right="16" bottom="24" left="16"/></padding>
+
+        <!-- Logo -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="🍛" style="-fx-font-size:24px;"/>
+            <Label text="Nasi Goreng 71" styleClass="sidebar-logo-text"/>
+        </HBox>
+
+        <Region prefHeight="32"/>
+
+        <!-- Nav Items -->
+        <Button text="🧾  Kasir"               styleClass="sidebar-nav-item-active" onAction="#onKasir"/>
+        <Region prefHeight="8"/>
+        <Button text="📦  Bahan Baku"           styleClass="sidebar-nav-item"        onAction="#onBahan"/>
+        <Region prefHeight="8"/>
+        <Button text="🕐  Riwayat Transaksi"    styleClass="sidebar-nav-item"        onAction="#onRiwayat"/>
+        <Region prefHeight="8"/>
+        <Button text="📊  Laporan"              styleClass="sidebar-nav-item"        onAction="#onLaporan"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- User Box -->
+        <HBox styleClass="sidebar-user-box" spacing="10" alignment="CENTER_LEFT">
+            <Label text="👤" style="-fx-font-size:20px;"/>
+            <Label text="Kasir Pagi" styleClass="sidebar-user-label"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="content-area" spacing="0">
+
+        <!-- Top Bar -->
+        <HBox styleClass="topbar" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                <Label text="Menu Pesanan" styleClass="topbar-title"/>
+                <Label fx:id="lblTanggal"  styleClass="topbar-subtitle"/>
+            </VBox>
+            <TextField fx:id="tfSearch" promptText="🔍  Cari menu..."
+                       prefWidth="280" styleClass="search-field"/>
+        </HBox>
+
+        <!-- Category Filter -->
+        <HBox spacing="8" styleClass="cat-bar" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <ToggleButton fx:id="btnCatSemua"   text="Semua"        styleClass="cat-btn,cat-btn-active" onAction="#onCatSemua"/>
+            <ToggleButton fx:id="btnCatMakanan" text="🍛  Makanan"  styleClass="cat-btn"               onAction="#onCatMakanan"/>
+            <ToggleButton fx:id="btnCatMinuman" text="🥤  Minuman"  styleClass="cat-btn"               onAction="#onCatMinuman"/>
+            <ToggleButton fx:id="btnCatCamilan" text="🍟  Camilan"  styleClass="cat-btn"               onAction="#onCatCamilan"/>
+        </HBox>
+
+        <!-- Body: Menu Grid + Cart Panel -->
+        <HBox VBox.vgrow="ALWAYS" spacing="0">
+
+            <!-- Menu Grid -->
+            <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS" styleClass="scroll-pane">
+                <FlowPane fx:id="menuGrid" hgap="14" vgap="14" styleClass="menu-grid">
+                    <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+                </FlowPane>
+            </ScrollPane>
+
+            <!-- Cart Panel -->
+            <VBox prefWidth="340" minWidth="300" styleClass="cart-panel">
+
+                <!-- Cart Header -->
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="cart-header">
+                    <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label fx:id="lblOrderNum" text="Pesanan #TX-0001" styleClass="cart-order-num"/>
+                        <Label text="Dine In" styleClass="badge-blue"/>
+                    </VBox>
+                    <Button text="🗑" styleClass="btn-icon-danger" onAction="#onClearCart"/>
+                </HBox>
+
+                <!-- Cart Items -->
+                <ScrollPane fitToWidth="true" styleClass="scroll-pane" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="cartList" spacing="8">
+                        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Cart Footer -->
+                <VBox spacing="8" styleClass="cart-footer">
+                    <padding><Insets top="14" right="16" bottom="16" left="16"/></padding>
+
+                    <GridPane hgap="10" vgap="6">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                            <ColumnConstraints/>
+                        </columnConstraints>
+                        <Label text="Subtotal"     styleClass="cart-label-muted" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblSubtotal" text="Rp 0" styleClass="cart-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label text="Pajak (10%)"  styleClass="cart-label-muted" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblPajak"    text="Rp 0" styleClass="cart-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Total" styleClass="cart-total-label" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblTotal" text="Rp 0" styleClass="cart-total-value"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Button text="Batal"      styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onBatal"/>
+                        <Button text="💳  Bayar"  styleClass="btn-primary"   maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onBayar"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </VBox>
+
+</HBox>
