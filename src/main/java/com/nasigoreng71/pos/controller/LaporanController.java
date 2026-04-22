@@ -62,6 +62,7 @@ public class LaporanController implements Initializable {
     // ── Navigasi Sidebar ────────────────────────────────────────────────────
 
     @FXML private void onKasir()   { navigateTo("/com/nasigoreng71/pos/Kasir.fxml"); }
+    @FXML private void onManajemenMenu() { navigateTo("/com/nasigoreng71/pos/ManajemenMenu.fxml"); }
     @FXML private void onBahan()   { navigateTo("/com/nasigoreng71/pos/Bahan.fxml"); }
     @FXML private void onRiwayat() { navigateTo("/com/nasigoreng71/pos/Riwayat.fxml"); }
     @FXML private void onLaporan() { /* halaman ini */ }
@@ -283,9 +284,21 @@ public class LaporanController implements Initializable {
 
     private void navigateTo(String fxmlPath) {
         try {
-            Parent root  = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Stage  stage = getCurrentStage();
-            if (stage != null) stage.setScene(new Scene(root));
+            URL url = getClass().getResource(fxmlPath);
+
+            if (url == null) {
+                throw new RuntimeException("FXML tidak ditemukan: " + fxmlPath);
+            }
+
+            Parent root = FXMLLoader.load(url);
+            Stage stage = getCurrentStage();
+
+            if (stage == null) {
+                throw new RuntimeException("Stage tidak ditemukan!");
+            }
+
+            stage.setScene(new Scene(root));
+
         } catch (Exception e) {
             e.printStackTrace();
         }

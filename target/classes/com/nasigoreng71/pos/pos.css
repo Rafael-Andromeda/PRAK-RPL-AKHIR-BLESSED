@@ -611,3 +611,20 @@
     -fx-background-color: #C8956C;
     -fx-background-radius: 3;
 }
+
+/* ========================================
+   TOMBOL HAPUS (ManajemenMenu)
+   ======================================== */
+.btn-table-hapus {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #7f1d1d;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6;
+}
+
+.btn-table-hapus:hover {
+    -fx-background-color: #fca5a5;
+}

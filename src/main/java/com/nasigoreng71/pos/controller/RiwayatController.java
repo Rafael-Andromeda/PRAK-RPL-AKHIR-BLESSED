@@ -63,8 +63,9 @@ public class RiwayatController implements Initializable {
     // ── Navigasi Sidebar ────────────────────────────────────────────────────
 
     @FXML private void onKasir()   { navigateTo("/com/nasigoreng71/pos/Kasir.fxml"); }
+    @FXML private void onManajemenMenu() { navigateTo("/com/nasigoreng71/pos/ManajemenMenu.fxml"); }
     @FXML private void onBahan()   { navigateTo("/com/nasigoreng71/pos/Bahan.fxml"); }
-    @FXML private void onRiwayat() { /* halaman ini */ }
+    @FXML private void onRiwayat() { }
     @FXML private void onLaporan() { navigateTo("/com/nasigoreng71/pos/Laporan.fxml"); }
 
     // ── Setup Kolom ─────────────────────────────────────────────────────────
@@ -104,6 +105,7 @@ public class RiwayatController implements Initializable {
             }
         });
 
+        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
         colTotal.setCellValueFactory(new PropertyValueFactory<>("formattedTotal"));
         colTotal.setCellFactory(col -> new TableCell<>() {
             @Override protected void updateItem(String v, boolean empty) {
@@ -152,10 +154,24 @@ public class RiwayatController implements Initializable {
 
     private void navigateTo(String fxmlPath) {
         try {
-            Parent root  = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Stage  stage = getCurrentStage();
-            if (stage != null) stage.setScene(new Scene(root));
+            System.out.println("➡️ Load: " + fxmlPath);
+
+            var url = getClass().getResource(fxmlPath);
+
+            if (url == null) {
+                System.out.println("❌ FXML TIDAK DITEMUKAN!");
+                return;
+            }
+
+            Parent root = FXMLLoader.load(url);
+            Stage stage = getCurrentStage();
+
+            if (stage != null) {
+                stage.setScene(new Scene(root));
+            }
+
         } catch (Exception e) {
+            System.out.println("❌ ERROR RIWAYAT:");
             e.printStackTrace();
         }
     }

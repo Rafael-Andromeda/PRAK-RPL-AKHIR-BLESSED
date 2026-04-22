@@ -44,6 +44,8 @@ public class BahanController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         data = FXCollections.observableArrayList(DataStore.INVENTORY);
         setupColumns();
+        tabelBahan.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         tabelBahan.setItems(data);
         setupRowFactory();
         updateWarningBar();
@@ -52,6 +54,7 @@ public class BahanController implements Initializable {
     // ── Navigasi Sidebar ────────────────────────────────────────────────────
 
     @FXML private void onKasir()   { navigateTo("/com/nasigoreng71/pos/Kasir.fxml"); }
+    @FXML private void onManajemenMenu() { navigateTo("/com/nasigoreng71/pos/ManajemenMenu.fxml"); }
     @FXML private void onBahan()   { /* halaman ini */ }
     @FXML private void onRiwayat() { navigateTo("/com/nasigoreng71/pos/Riwayat.fxml"); }
     @FXML private void onLaporan() { navigateTo("/com/nasigoreng71/pos/Laporan.fxml"); }
@@ -275,9 +278,21 @@ public class BahanController implements Initializable {
 
     private void navigateTo(String fxmlPath) {
         try {
-            Parent root  = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Stage  stage = getCurrentStage();
-            if (stage != null) stage.setScene(new Scene(root));
+            URL url = getClass().getResource(fxmlPath);
+
+            if (url == null) {
+                throw new RuntimeException("FXML tidak ditemukan: " + fxmlPath);
+            }
+
+            Parent root = FXMLLoader.load(url);
+            Stage stage = getCurrentStage();
+
+            if (stage == null) {
+                throw new RuntimeException("Stage tidak ditemukan!");
+            }
+
+            stage.setScene(new Scene(root));
+
         } catch (Exception e) {
             e.printStackTrace();
         }

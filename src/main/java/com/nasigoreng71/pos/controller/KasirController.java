@@ -60,10 +60,23 @@ public class KasirController implements Initializable {
 
     // ── Navigasi Sidebar ────────────────────────────────────────────────────
 
-    @FXML private void onKasir()   { /* halaman ini */ }
-    @FXML private void onBahan()   { navigateTo("/com/nasigoreng71/pos/Bahan.fxml"); }
-    @FXML private void onRiwayat() { navigateTo("/com/nasigoreng71/pos/Riwayat.fxml"); }
-    @FXML private void onLaporan() { navigateTo("/com/nasigoreng71/pos/Laporan.fxml"); }
+    @FXML private void onKasir() { /* halaman ini */ }
+
+    @FXML private void onManajemenMenu() {
+        navigateTo("/com/nasigoreng71/pos/ManajemenMenu.fxml");
+    }
+
+    @FXML private void onBahan() {
+        navigateTo("/com/nasigoreng71/pos/Bahan.fxml");
+    }
+
+    @FXML private void onRiwayat() {
+        navigateTo("/com/nasigoreng71/pos/Riwayat.fxml");
+    }
+
+    @FXML private void onLaporan() {
+        navigateTo("/com/nasigoreng71/pos/Laporan.fxml");
+    }
 
     // ── Filter Kategori ─────────────────────────────────────────────────────
 
@@ -286,9 +299,19 @@ public class KasirController implements Initializable {
 
     private void navigateTo(String fxmlPath) {
         try {
-            Parent root  = FXMLLoader.load(getClass().getResource(fxmlPath));
-            Stage  stage = getCurrentStage();
-            if (stage != null) stage.setScene(new Scene(root));
+            URL resource = getClass().getResource(fxmlPath);
+            if (resource == null) {
+                System.out.println("FXML tidak ditemukan: " + fxmlPath);
+                return;
+            }
+
+            Parent root = FXMLLoader.load(resource);
+            Stage stage = getCurrentStage();
+
+            if (stage != null) {
+                stage.setScene(new Scene(root));
+            }
+
         } catch (Exception e) {
             e.printStackTrace();
         }

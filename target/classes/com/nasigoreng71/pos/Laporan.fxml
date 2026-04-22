@@ -24,6 +24,8 @@
 
         <Button text="🧾  Kasir"               styleClass="sidebar-nav-item"        onAction="#onKasir"/>
         <Region prefHeight="8"/>
+        <Button text="🍽  Manajemen Menu"       styleClass="sidebar-nav-item"        onAction="#onManajemenMenu"/>
+        <Region prefHeight="8"/>
         <Button text="📦  Bahan Baku"           styleClass="sidebar-nav-item"        onAction="#onBahan"/>
         <Region prefHeight="8"/>
         <Button text="🕐  Riwayat Transaksi"    styleClass="sidebar-nav-item"        onAction="#onRiwayat"/>

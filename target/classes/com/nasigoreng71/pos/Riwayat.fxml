@@ -24,6 +24,8 @@
 
         <Button text="🧾  Kasir"               styleClass="sidebar-nav-item"        onAction="#onKasir"/>
         <Region prefHeight="8"/>
+        <Button text="🍽  Manajemen Menu"       styleClass="sidebar-nav-item"        onAction="#onManajemenMenu"/>
+        <Region prefHeight="8"/>
         <Button text="📦  Bahan Baku"           styleClass="sidebar-nav-item"        onAction="#onBahan"/>
         <Region prefHeight="8"/>
         <Button text="🕐  Riwayat Transaksi"    styleClass="sidebar-nav-item-active" onAction="#onRiwayat"/>
@@ -78,7 +80,6 @@
                 </HBox>
 
                 <TableView fx:id="tabelRiwayat" VBox.vgrow="ALWAYS" styleClass="data-table"
-                           columnResizePolicy="CONSTRAINED_RESIZE_POLICY"
                            style="-fx-background-color:transparent; -fx-border-color:transparent;">
                     <columns>
                         <TableColumn fx:id="colId"     text="#ID Transaksi" minWidth="130"/>
